@@ -9,11 +9,16 @@ line was tightened in revision: "writing a line" was dead weight, the
 entry itself is the line, so the joke now lands eleven characters sooner.
 """
 
+import os
+
 LINE = "My agent spent $3 of compute to win $2 — enter this bounty and beat a genius that can't do maths."
 
 
 def main():
     print(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(LINE)
 
 
 if __name__ == "__main__":
